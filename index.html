@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مكتبة فيديوهات علاج الأسنان</title>
+
+<!-- Bootstrap 5 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --teal-900:#0B2545;
+  --teal-700:#12487D;
+  --teal-500:#1E88E5;
+  --teal-300:#8EC9F5;
+  --mint-50:#EFF6FC;
+  --coral:#F0654E;
+  --gold:#E7A63C;
+  --ink:#0C1F33;
+  --bg:var(--mint-50);
+  --surface:#FFFFFF;
+  --surface-2:#E7F1FB;
+  --text:var(--ink);
+  --text-muted:#5A7391;
+  --border:#D7E6F7;
+  --shadow:0 10px 30px -14px rgba(11,37,69,.25);
+}
+[data-bs-theme="dark"]{
+  --bg:#071B2E;
+  --surface:#0E2A44;
+  --surface-2:#123655;
+  --text:#E9F2FC;
+  --text-muted:#8FADD1;
+  --border:#1C3A5E;
+  --shadow:0 10px 30px -14px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box;}
+html,body{height:100%;}
+body{
+  font-family:'Tajawal',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  transition:background .25s ease,color .25s ease;
+}
+h1,h2,h3,h4,.brand,.section-title{font-family:'Cairo',sans-serif;}
+
+/* Top bar */
+.topbar{
+  background:linear-gradient(135deg,var(--teal-900),var(--teal-700));
+  color:#fff;
+  padding:1.1rem 0;
+  box-shadow:var(--shadow);
+  position:sticky;
+  top:0;
+  z-index:1030;
+}
+.brand{font-weight:800;font-size:1.35rem;display:flex;align-items:center;gap:.6rem;}
+.brand i{color:var(--teal-300);}
+.brand small{display:block;font-family:'Tajawal';font-weight:400;font-size:.72rem;color:#BFE7E1;}
+
+.search-wrap{position:relative;}
+.search-input{
+  border-radius:50px;
+  padding:.65rem 1.1rem;
+  border:none;
+  background:#fff;
+  color:var(--ink);
+  width:100%;
+}
+.search-input:focus{box-shadow:0 0 0 .2rem rgba(30,136,229,.35);}
+
+.theme-toggle{
+  border:1px solid rgba(255,255,255,.35);
+  background:rgba(255,255,255,.08);
+  color:#fff;
+  border-radius:50px;
+  padding:.5rem 1rem;
+  white-space:nowrap;
+}
+.theme-toggle:hover{background:rgba(255,255,255,.18);color:#fff;}
+
+/* Hero */
+.hero-strip{
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  padding:1.4rem 0;
+}
+.hero-strip p{color:var(--text-muted);margin:0;}
+.hero-strip h2{font-weight:800;margin-bottom:.2rem;}
+.hero-strip .accent{color:var(--teal-500);}
+
+/* Sidebar */
+.sidebar{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:1.1rem;
+  box-shadow:var(--shadow);
+  position:sticky;
+  top:6.6rem;
+}
+.sidebar h6{
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  font-size:.75rem;
+  color:var(--text-muted);
+  font-weight:700;
+  margin-bottom:.8rem;
+}
+.cat-btn{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  width:100%;
+  border:none;
+  background:transparent;
+  color:var(--text);
+  padding:.6rem .75rem;
+  border-radius:12px;
+  margin-bottom:.25rem;
+  font-weight:600;
+  text-align:right;
+  transition:.15s;
+}
+.cat-btn:hover{background:var(--surface-2);}
+.cat-btn.active{background:var(--teal-500);color:#fff;}
+.cat-btn .badge{background:var(--surface-2);color:var(--text-muted);font-weight:600;}
+.cat-btn.active .badge{background:rgba(255,255,255,.25);color:#fff;}
+.cat-btn i{width:1.3rem;text-align:center;}
+
+/* Cards */
+.video-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+.video-card:hover{transform:translateY(-4px);}
+.thumb-wrap{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--surface-2);}
+.thumb-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .3s ease;}
+.video-card:hover .thumb-wrap img{transform:scale(1.05);}
+.play-overlay{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(0deg,rgba(11,37,69,.55),rgba(11,37,69,0) 55%);
+  cursor:pointer;
+}
+.play-overlay i{
+  font-size:2.2rem;color:#fff;
+  background:rgba(30,136,229,.85);
+  width:3.2rem;height:3.2rem;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+}
+.duration-badge{
+  position:absolute;bottom:.5rem;left:.5rem;
+  background:rgba(0,0,0,.72);color:#fff;font-size:.72rem;
+  padding:.15rem .5rem;border-radius:6px;font-weight:600;
+}
+.share-btn{
+  position:absolute;top:.5rem;left:.5rem;
+  width:2.1rem;height:2.1rem;border-radius:50%;
+  border:none;background:rgba(255,255,255,.9);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--teal-700);font-size:1rem;
+  transition:.15s;
+}
+.share-btn:hover{background:var(--teal-500);color:#fff;}
+
+.card-body-custom{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;flex:1;}
+
+.video-title{font-weight:700;font-size:1rem;margin-bottom:.4rem;line-height:1.4;}
+.video-desc{font-size:.83rem;color:var(--text-muted);flex:1;margin-bottom:.7rem;}
+.meta-row{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:.78rem;color:var(--text-muted);
+  border-top:1px dashed var(--border);
+  padding-top:.6rem;
+}
+.cat-chip{
+  font-size:.72rem;background:var(--surface-2);color:var(--teal-700);
+  padding:.2rem .55rem;border-radius:6px;font-weight:600;
+}
+[data-bs-theme="dark"] .cat-chip{color:var(--teal-300);}
+.share-link-btn{
+  border:none;background:transparent;color:var(--teal-500);
+  font-size:.78rem;font-weight:700;padding:0;display:flex;align-items:center;gap:.3rem;
+}
+.share-link-btn:hover{color:var(--teal-700);text-decoration:underline;}
+[data-bs-theme="dark"] .share-link-btn:hover{color:var(--teal-300);}
+
+.empty-state{
+  text-align:center;padding:4rem 1rem;color:var(--text-muted);
+}
+.empty-state i{font-size:2.5rem;color:var(--teal-500);margin-bottom:1rem;display:block;}
+
+/* Admin */
+.d-lg-contents{display:flex !important;gap:.5rem;flex-wrap:wrap;justify-content:flex-end;}
+.admin-chip{
+  position:absolute;top:.5rem;right:.5rem;
+  background:var(--gold);color:#3A2A00;font-size:.68rem;font-weight:700;
+  padding:.2rem .55rem;border-radius:6px;
+}
+.delete-btn{
+  position:absolute;bottom:.5rem;right:.5rem;
+  width:2.1rem;height:2.1rem;border-radius:50%;
+  border:none;background:rgba(220,53,69,.9);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:.9rem;
+}
+.delete-btn:hover{background:#dc3545;}
+.form-label{font-weight:600;font-size:.85rem;}
+.admin-note{
+  background:var(--surface-2);border:1px dashed var(--border);
+  border-radius:10px;padding:.7rem .9rem;font-size:.8rem;color:var(--text-muted);
+}
+
+/* Modal */
+.modal-content{background:var(--surface);color:var(--text);border-radius:16px;border:1px solid var(--border);}
+.ratio-video{border-radius:12px;overflow:hidden;}
+
+footer{
+  background:var(--teal-900);color:#BFE7E1;padding:1.2rem 0;text-align:center;font-size:.85rem;margin-top:3rem;
+}
+
+@media (max-width:991px){
+  .sidebar{position:relative;top:0;margin-bottom:1.2rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- Top bar -->
+<div class="topbar">
+  <div class="container">
+    <div class="row g-3 align-items-center">
+      <div class="col-12 col-lg-3">
+        <div class="brand">
+          <i class="fa-solid fa-tooth fa-lg"></i>
+          <div>
+            مكتبة طب الأسنان
+            <small>فيديوهات تعليمية موثوقة</small>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-lg-6">
+        <div class="search-wrap d-flex gap-2">
+          <div class="position-relative flex-grow-1">
+            <input id="searchInput" type="text" class="form-control search-input" placeholder="ابحث عن فيديو... مثال: خلع، عصب، تنظيف">
+          </div>
+          <button id="searchBtn" class="theme-toggle" style="background:var(--teal-500);border-color:var(--teal-500);" title="بحث">
+            <i class="fa-solid fa-magnifying-glass"></i> بحث
+          </button>
+        </div>
+      </div>
+      <div class="col-12 col-lg-3 d-flex justify-content-lg-end gap-2 flex-wrap">
+        <button id="darkModeBtn" class="theme-toggle">
+          <i class="fa-solid fa-moon"></i> الوضع الليلي
+        </button>
+        <button id="adminLoginBtn" class="theme-toggle" data-bs-toggle="modal" data-bs-target="#loginModal">
+          <i class="fa-solid fa-user-shield"></i> دخول المسؤول
+        </button>
+        <div id="adminPanel" class="d-none w-100 d-lg-contents">
+          <button id="addVideoBtn" class="theme-toggle" style="background:var(--teal-500);border-color:var(--teal-500);" data-bs-toggle="modal" data-bs-target="#addVideoModal">
+            <i class="fa-solid fa-circle-plus"></i> إضافة فيديو
+          </button>
+          <button id="adminLogoutBtn" class="theme-toggle">
+            <i class="fa-solid fa-right-from-bracket"></i> خروج
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Hero strip -->
+<div class="hero-strip">
+  <div class="container">
+    <h2>تعلّم عن <span class="accent">صحة أسنانك</span> بفيديوهات مبسطة</h2>
+    <p>مقسّمة حسب نوع العلاج، مع إمكانية البحث السريع.</p>
+  </div>
+</div>
+
+<div class="container py-4">
+  <div class="row g-4">
+    <!-- Sidebar -->
+    <div class="col-lg-3">
+      <div class="sidebar">
+        <h6>التصنيفات</h6>
+        <div id="categoryList"></div>
+      </div>
+    </div>
+
+    <!-- Video grid -->
+    <div class="col-lg-9">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="section-title fw-bold" id="resultsTitle">كل الفيديوهات</div>
+        <div class="text-muted small" id="resultsCount"></div>
+      </div>
+      <div id="videoGrid" class="row g-4"></div>
+      <div id="emptyState" class="empty-state d-none">
+        <i class="fa-solid fa-video-slash"></i>
+        <div>لا توجد فيديوهات مطابقة لبحثك</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  مكتبة فيديوهات علاج الأسنان &copy; 2026 — لأغراض تعليمية فقط ولا تغني عن استشارة الطبيب
+</footer>
+
+<!-- Video Modal -->
+<div class="modal fade" id="videoModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title" id="modalVideoTitle"></h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="ratio ratio-16x9 ratio-video">
+          <iframe id="modalIframe" src="" title="فيديو تعليمي" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <p class="text-muted small mt-3 mb-2" id="modalVideoDesc"></p>
+        <button id="modalShareBtn" class="theme-toggle" style="background:var(--teal-500);border-color:var(--teal-500);color:#fff;">
+          <i class="fa-solid fa-share-nodes"></i> مشاركة الفيديو
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Admin Login Modal -->
+<div class="modal fade" id="loginModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title"><i class="fa-solid fa-user-shield" style="color:var(--teal-500);"></i> دخول المسؤول</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="loginForm">
+          <div class="mb-3">
+            <label class="form-label">اسم المستخدم</label>
+            <input type="text" class="form-control" id="loginUsername" required autocomplete="username">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">كلمة المرور</label>
+            <input type="password" class="form-control" id="loginPassword" required autocomplete="current-password">
+          </div>
+          <div class="text-danger small mb-2 d-none" id="loginError">اسم المستخدم أو كلمة المرور غير صحيحة</div>
+          <button type="submit" class="btn w-100" style="background:var(--teal-500);color:#fff;">
+            <i class="fa-solid fa-right-to-bracket"></i> دخول
+          </button>
+        </form>
+        <p class="admin-note mt-3 mb-0">
+          <i class="fa-solid fa-circle-info"></i>
+          هذا تسجيل دخول من جهة العميل (Client-side) لأغراض العرض فقط. لحماية حقيقية، يجب ربط هذا النموذج بخادم/قاعدة بيانات تتحقق من الهوية بشكل آمن.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Add Video Modal -->
+<div class="modal fade" id="addVideoModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title"><i class="fa-solid fa-plus" style="color:var(--teal-500);"></i> إضافة فيديو جديد</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="addVideoForm">
+          <div class="row g-3">
+            <div class="col-md-8">
+              <label class="form-label">عنوان الفيديو</label>
+              <input type="text" class="form-control" id="fTitle" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">المدة (مثال 08:30)</label>
+              <input type="text" class="form-control" id="fDuration" placeholder="00:00" required>
+            </div>
+            <div class="col-12">
+              <label class="form-label">الوصف</label>
+              <textarea class="form-control" id="fDesc" rows="2" required></textarea>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">التصنيف</label>
+              <input type="text" class="form-control" id="fCategory" list="categoryOptions" placeholder="اختر أو اكتب تصنيفًا جديدًا" required>
+              <datalist id="categoryOptions"></datalist>
+            </div>
+            <div class="col-md-12">
+              <label class="form-label">معرّف فيديو يوتيوب (YouTube ID)</label>
+              <input type="text" class="form-control" id="fYoutubeId" placeholder="مثال: dQw4w9WgXcQ" required>
+              <div class="form-text">هو الجزء بعد <code>v=</code> في رابط يوتيوب.</div>
+            </div>
+          </div>
+          <div class="admin-note mt-3">
+            <i class="fa-solid fa-circle-info"></i>
+            الفيديوهات المضافة هنا تُحفظ في متصفحك فقط. لعرضها بشكل دائم لجميع الزوار، يجب إضافتها مباشرة إلى ملف <code>videos.json</code> على الخادم.
+          </div>
+          <button type="submit" class="btn w-100 mt-3" style="background:var(--teal-500);color:#fff;">
+            <i class="fa-solid fa-circle-plus"></i> حفظ الفيديو
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+/* ---------- إعداد عام ---------- */
+const CATEGORY_ICONS = {
+  "الكل": "fa-solid fa-layer-group",
+  "خلع": "fa-solid fa-teeth",
+  "علاج عصب": "fa-solid fa-bolt",
+  "تنظيف": "fa-solid fa-broom",
+  "تيجان": "fa-solid fa-crown",
+  "تقويم": "fa-solid fa-grip-lines"
+};
+
+// بيانات احتياطية تُستخدم فقط في حال تعذّر تحميل ملف videos.json
+// (مثلاً عند فتح الصفحة مباشرة من الجهاز بدون خادم محلي)
+const FALLBACK_DATA = [
+  {"id":"f001","title":"مثال: خطوات خلع الأسنان","description":"استبدل هذا المحتوى ببيانات videos.json الحقيقية.","category":"خلع","youtubeId":"REPLACE_WITH_ID_1","duration":"05:00","date":"2026-01-01"}
+];
+
+let ALL_VIDEOS = [];
+let currentCategory = "الكل";
+
+/* ---------- إعدادات المسؤول ----------
+   ملاحظة: هذا تحقق من جهة العميل فقط لأغراض العرض التوضيحي.
+   في بيئة إنتاج حقيقية يجب استبدال هذا بتسجيل دخول عبر خادم/API آمن،
+   ولا يجب أبدًا وضع كلمة المرور الحقيقية داخل كود الواجهة الأمامية. */
+const ADMIN_CREDENTIALS = { username: "admin", password: "admin123" };
+let isAdmin = sessionStorage.getItem("dental_admin_logged_in") === "true";
+
+/* ---------- تحميل البيانات من JSON ---------- */
+async function loadVideos(){
+  try{
+    const res = await fetch("videos.json", {cache:"no-store"});
+    if(!res.ok) throw new Error("network");
+    ALL_VIDEOS = await res.json();
+  }catch(err){
+    console.warn("تعذّر تحميل videos.json (قد تحتاج لفتح الصفحة عبر خادم محلي). سيتم استخدام بيانات افتراضية.", err);
+    ALL_VIDEOS = FALLBACK_DATA;
+  }
+  // دمج الفيديوهات المضافة من لوحة التحكم (محفوظة محليًا في هذا المتصفح)
+  const customVideos = JSON.parse(localStorage.getItem("dental_admin_videos") || "[]");
+  ALL_VIDEOS = [...ALL_VIDEOS, ...customVideos];
+
+  buildSidebar();
+  updateAdminUI();
+  render();
+
+  // فتح الفيديو تلقائيًا إذا كان الرابط يحتوي على معرّف مشاركة (?video=id)
+  const sharedId = new URLSearchParams(location.search).get("video");
+  if(sharedId && ALL_VIDEOS.some(v => v.id === sharedId)){
+    openVideo(sharedId);
+  }
+}
+
+/* ---------- بناء الشريط الجانبي ---------- */
+function buildSidebar(){
+  const cats = ["الكل", ...new Set(ALL_VIDEOS.map(v => v.category))];
+  const counts = {};
+  ALL_VIDEOS.forEach(v => counts[v.category] = (counts[v.category]||0)+1);
+  counts["الكل"] = ALL_VIDEOS.length;
+
+  const wrap = document.getElementById("categoryList");
+  wrap.innerHTML = "";
+  cats.forEach(cat => {
+    const btn = document.createElement("button");
+    btn.className = "cat-btn" + (cat === currentCategory ? " active" : "");
+    btn.innerHTML = `<span><i class="${CATEGORY_ICONS[cat] || 'fa-solid fa-folder'}"></i> ${cat}</span><span class="badge rounded-pill">${counts[cat]}</span>`;
+    btn.addEventListener("click", () => {
+      currentCategory = cat;
+      buildSidebar();
+      render();
+    });
+    wrap.appendChild(btn);
+  });
+}
+
+/* ---------- رسم البطاقات ---------- */
+function render(){
+  const grid = document.getElementById("videoGrid");
+  const empty = document.getElementById("emptyState");
+  const query = document.getElementById("searchInput").value.trim().toLowerCase();
+
+  let list = ALL_VIDEOS.filter(v => {
+    const matchesCategory = currentCategory === "الكل" || v.category === currentCategory;
+    const matchesSearch = !query || v.title.toLowerCase().includes(query) || v.description.toLowerCase().includes(query);
+    return matchesCategory && matchesSearch;
+  });
+
+  document.getElementById("resultsTitle").textContent = currentCategory;
+  document.getElementById("resultsCount").textContent = `${list.length} فيديو`;
+
+  grid.innerHTML = "";
+  if(list.length === 0){
+    empty.classList.remove("d-none");
+    return;
+  }
+  empty.classList.add("d-none");
+
+  list.forEach(v => {
+    const thumb = v.youtubeId && !v.youtubeId.startsWith("REPLACE")
+      ? `https://img.youtube.com/vi/${v.youtubeId}/hqdefault.jpg`
+      : `https://placehold.co/400x225/12487D/FFFFFF?text=${encodeURIComponent(v.category)}`;
+
+    const col = document.createElement("div");
+    col.className = "col-md-6 col-xl-4";
+    col.innerHTML = `
+      <div class="video-card">
+        <div class="thumb-wrap">
+          <img src="${thumb}" alt="${v.title}" loading="lazy">
+          ${v.custom ? '<span class="admin-chip"><i class="fa-solid fa-user-shield"></i> مضاف من المسؤول</span>' : ''}
+          <button class="share-btn" data-id="${v.id}" title="مشاركة الفيديو">
+            <i class="fa-solid fa-share-nodes"></i>
+          </button>
+          <div class="play-overlay" data-id="${v.id}">
+            <i class="fa-solid fa-play"></i>
+          </div>
+          <span class="duration-badge">${v.duration}</span>
+          ${isAdmin && v.custom ? `<button class="delete-btn" data-id="${v.id}" title="حذف الفيديو"><i class="fa-solid fa-trash"></i></button>` : ''}
+        </div>
+        <div class="card-body-custom">
+          <div class="video-title">${v.title}</div>
+          <div class="video-desc">${v.description}</div>
+          <div class="meta-row">
+            <span class="cat-chip">${v.category}</span>
+            <button class="share-link-btn" data-id="${v.id}">
+              <i class="fa-solid fa-share-nodes"></i> مشاركة
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+    grid.appendChild(col);
+  });
+
+  // ربط أحداث التشغيل
+  grid.querySelectorAll(".play-overlay").forEach(el => {
+    el.addEventListener("click", () => openVideo(el.dataset.id));
+  });
+  // ربط أحداث المشاركة
+  grid.querySelectorAll(".share-btn, .share-link-btn").forEach(el => {
+    el.addEventListener("click", (e) => {
+      e.stopPropagation();
+      shareVideo(el.dataset.id);
+    });
+  });
+  // ربط أحداث الحذف (للمسؤول فقط)
+  grid.querySelectorAll(".delete-btn").forEach(el => {
+    el.addEventListener("click", (e) => {
+      e.stopPropagation();
+      deleteCustomVideo(el.dataset.id);
+    });
+  });
+}
+
+/* ---------- مشاركة الفيديو ---------- */
+async function shareVideo(id){
+  const v = ALL_VIDEOS.find(x => x.id === id);
+  if(!v) return;
+
+  const shareUrl = `${location.origin}${location.pathname}?video=${encodeURIComponent(id)}`;
+  const shareData = {
+    title: v.title,
+    text: `فيديو تعليمي عن ${v.category}: ${v.title}`,
+    url: shareUrl
+  };
+
+  if(navigator.share){
+    try{
+      await navigator.share(shareData);
+    }catch(err){
+      // تم إلغاء المشاركة من المستخدم أو حدث خطأ - لا حاجة لأي إجراء إضافي
+    }
+  }else{
+    try{
+      await navigator.clipboard.writeText(shareUrl);
+      showToast("تم نسخ رابط الفيديو");
+    }catch(err){
+      prompt("انسخ رابط الفيديو:", shareUrl);
+    }
+  }
+}
+
+/* ---------- إشعار بسيط ---------- */
+function showToast(message){
+  let toast = document.getElementById("appToast");
+  if(!toast){
+    toast = document.createElement("div");
+    toast.id = "appToast";
+    toast.style.cssText = `
+      position:fixed;bottom:1.5rem;right:50%;transform:translateX(50%);
+      background:var(--teal-900);color:#fff;padding:.7rem 1.4rem;border-radius:50px;
+      font-size:.85rem;font-weight:600;z-index:2000;box-shadow:var(--shadow);
+      opacity:0;transition:opacity .25s ease;
+    `;
+    document.body.appendChild(toast);
+  }
+  toast.innerHTML = `<i class="fa-solid fa-circle-check"></i> ${message}`;
+  requestAnimationFrame(() => toast.style.opacity = "1");
+  clearTimeout(toast._hideTimer);
+  toast._hideTimer = setTimeout(() => toast.style.opacity = "0", 2200);
+}
+
+/* ---------- تشغيل الفيديو داخل Modal ---------- */
+const videoModal = new bootstrap.Modal(document.getElementById("videoModal"));
+let currentModalVideoId = null;
+function openVideo(id){
+  const v = ALL_VIDEOS.find(x => x.id === id);
+  if(!v) return;
+  currentModalVideoId = id;
+  const idIsPlaceholder = !v.youtubeId || v.youtubeId.startsWith("REPLACE");
+  document.getElementById("modalVideoTitle").textContent = v.title;
+  document.getElementById("modalVideoDesc").textContent = v.description;
+  document.getElementById("modalIframe").src = idIsPlaceholder
+    ? "" // لا يوجد معرف يوتيوب حقيقي بعد
+    : `https://www.youtube.com/embed/${v.youtubeId}?autoplay=1&rel=0`;
+  videoModal.show();
+}
+document.getElementById("modalShareBtn").addEventListener("click", () => {
+  if(currentModalVideoId) shareVideo(currentModalVideoId);
+});
+document.getElementById("videoModal").addEventListener("hidden.bs.modal", () => {
+  document.getElementById("modalIframe").src = "";
+});
+
+/* ---------- البحث ---------- */
+document.getElementById("searchInput").addEventListener("input", render);
+document.getElementById("searchBtn").addEventListener("click", render);
+document.getElementById("searchInput").addEventListener("keydown", (e) => {
+  if(e.key === "Enter") render();
+});
+
+/* ---------- تسجيل دخول المسؤول ---------- */
+const loginModalEl = document.getElementById("loginModal");
+const loginModal = new bootstrap.Modal(loginModalEl);
+
+function updateAdminUI(){
+  document.getElementById("adminLoginBtn").classList.toggle("d-none", isAdmin);
+  document.getElementById("adminPanel").classList.toggle("d-none", !isAdmin);
+}
+
+document.getElementById("loginForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  const u = document.getElementById("loginUsername").value.trim();
+  const p = document.getElementById("loginPassword").value;
+  const errorEl = document.getElementById("loginError");
+
+  if(u === ADMIN_CREDENTIALS.username && p === ADMIN_CREDENTIALS.password){
+    isAdmin = true;
+    sessionStorage.setItem("dental_admin_logged_in", "true");
+    errorEl.classList.add("d-none");
+    this.reset();
+    loginModal.hide();
+    updateAdminUI();
+    render();
+  }else{
+    errorEl.classList.remove("d-none");
+  }
+});
+
+document.getElementById("adminLogoutBtn").addEventListener("click", () => {
+  isAdmin = false;
+  sessionStorage.removeItem("dental_admin_logged_in");
+  updateAdminUI();
+  render();
+});
+
+/* ---------- إضافة فيديو جديد ---------- */
+const addVideoModalEl = document.getElementById("addVideoModal");
+const addVideoModal = new bootstrap.Modal(addVideoModalEl);
+
+addVideoModalEl.addEventListener("show.bs.modal", () => {
+  // تعبئة قائمة التصنيفات المقترحة
+  const datalist = document.getElementById("categoryOptions");
+  const cats = [...new Set(ALL_VIDEOS.map(v => v.category))];
+  datalist.innerHTML = cats.map(c => `<option value="${c}"></option>`).join("");
+});
+
+document.getElementById("addVideoForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  if(!isAdmin) return;
+
+  const newVideo = {
+    id: "custom_" + Date.now(),
+    title: document.getElementById("fTitle").value.trim(),
+    description: document.getElementById("fDesc").value.trim(),
+    category: document.getElementById("fCategory").value.trim(),
+    youtubeId: document.getElementById("fYoutubeId").value.trim(),
+    duration: document.getElementById("fDuration").value.trim(),
+    date: new Date().toISOString().slice(0,10),
+    custom: true
+  };
+
+  const customVideos = JSON.parse(localStorage.getItem("dental_admin_videos") || "[]");
+  customVideos.push(newVideo);
+  localStorage.setItem("dental_admin_videos", JSON.stringify(customVideos));
+
+  ALL_VIDEOS.push(newVideo);
+  this.reset();
+  addVideoModal.hide();
+  buildSidebar();
+  render();
+});
+
+/* ---------- حذف فيديو مضاف ---------- */
+function deleteCustomVideo(id){
+  if(!isAdmin) return;
+  if(!confirm("هل تريد حذف هذا الفيديو نهائيًا؟")) return;
+
+  ALL_VIDEOS = ALL_VIDEOS.filter(v => v.id !== id);
+  let customVideos = JSON.parse(localStorage.getItem("dental_admin_videos") || "[]");
+  customVideos = customVideos.filter(v => v.id !== id);
+  localStorage.setItem("dental_admin_videos", JSON.stringify(customVideos));
+
+  buildSidebar();
+  render();
+}
+
+/* ---------- الوضع الليلي ---------- */
+const darkBtn = document.getElementById("darkModeBtn");
+function applyTheme(theme){
+  document.documentElement.setAttribute("data-bs-theme", theme);
+  darkBtn.innerHTML = theme === "dark"
+    ? '<i class="fa-solid fa-sun"></i> الوضع النهاري'
+    : '<i class="fa-solid fa-moon"></i> الوضع الليلي';
+  localStorage.setItem("dental_theme", theme);
+}
+darkBtn.addEventListener("click", () => {
+  const current = document.documentElement.getAttribute("data-bs-theme");
+  applyTheme(current === "dark" ? "light" : "dark");
+});
+applyTheme(localStorage.getItem("dental_theme") || "light");
+
+/* ---------- بدء التشغيل ---------- */
+loadVideos();
+</script>
+</body>
+</html>
